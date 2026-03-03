@@ -14,21 +14,16 @@ from datetime import datetime, timezone
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
 app = FastAPI()
-
-# Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
 
-# Define Models
 class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     client_name: str
@@ -37,7 +32,26 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
-# Add your routes to the router instead of directly to app
+
+class InquiryCreate(BaseModel):
+    name: str
+    phone: str
+    event_type: str
+    event_date: str
+    message: str = ""
+
+class Inquiry(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    name: str
+    phone: str
+    event_type: str
+    event_date: str
+    message: str = ""
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
 @api_router.get("/")
 async def root():
     return {"message": "Hello World"}
@@ -47,7 +61,6 @@ async def create_status_check(input: StatusCheckCreate):
     status_dict = input.model_dump()
     status_obj = StatusCheck(**status_dict)
     
-    # Convert to dict and serialize datetime to ISO string for MongoDB
     doc = status_obj.model_dump()
     doc['timestamp'] = doc['timestamp'].isoformat()
     
@@ -56,17 +69,37 @@ async def create_status_check(input: StatusCheckCreate):
 
 @api_router.get("/status", response_model=List[StatusCheck])
 async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
     status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
     
-    # Convert ISO string timestamps back to datetime objects
     for check in status_checks:
         if isinstance(check['timestamp'], str):
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
 
-# Include the router in the main app
+
+@api_router.post("/inquiries", response_model=Inquiry)
+async def create_inquiry(input: InquiryCreate):
+    inquiry_dict = input.model_dump()
+    inquiry_obj = Inquiry(**inquiry_dict)
+    
+    doc = inquiry_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    
+    await db.inquiries.insert_one(doc)
+    return inquiry_obj
+
+@api_router.get("/inquiries", response_model=List[Inquiry])
+async def get_inquiries():
+    inquiries = await db.inquiries.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
+    
+    for inquiry in inquiries:
+        if isinstance(inquiry['created_at'], str):
+            inquiry['created_at'] = datetime.fromisoformat(inquiry['created_at'])
+    
+    return inquiries
+
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -77,7 +110,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
