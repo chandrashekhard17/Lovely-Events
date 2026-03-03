@@ -13,9 +13,9 @@ const PHONE_NUMBERS = [
 ];
 
 const HERO_IMAGES = [
-  { url: 'https://images.unsplash.com/photo-1591203281954-23fa2ff8ef18', alt: 'Traditional Indian festive decor' },
-  { url: 'https://images.unsplash.com/photo-1700544628901-523c8108d864', alt: 'Elegant event table setting' },
-  { url: 'https://images.unsplash.com/photo-1635349134493-492ca24f2f03', alt: 'Celebration dessert spread' }
+  { url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed', alt: 'Elegant wedding celebration setup' },
+  { url: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3', alt: 'Premium dessert counter display' },
+  { url: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622', alt: 'Traditional Indian wedding decor' }
 ];
 
 const UPLOADED_ASSETS = {
@@ -102,39 +102,47 @@ function App() {
         
         <div className="absolute inset-0 hero-overlay" />
         
-        <div className="relative z-10 w-full h-full flex items-center">
-          <div className="w-full max-w-7xl mx-auto px-6 md:px-12">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-center md:text-right text-white max-w-2xl md:ml-auto"
+        <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center text-white max-w-4xl mx-auto"
+          >
+            <p className="text-sm md:text-base uppercase tracking-widest mb-6 text-[#D4AF37] font-medium">Darshan Lovely Events</p>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif tracking-tight leading-none mb-6">
+              Sweet Moments.<br />Beautiful Celebrations.
+            </h1>
+            <p className="text-lg md:text-xl mb-10 leading-relaxed text-white/90">
+              Premium Beeda & Dessert Counters for Weddings and Special Events.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+              <a
+                href="#contact"
+                data-testid="hero-book-event-btn"
+                className="bg-[#E35F26] text-white px-10 py-4 rounded-full font-medium hover:bg-[#c44e1e] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
+              >
+                Book Your Event
+              </a>
+              <a
+                href="#menu"
+                data-testid="hero-explore-menu-btn"
+                className="border-2 border-white text-white px-10 py-4 rounded-full font-medium hover:bg-white hover:text-[#2D2420] transition-all duration-300"
+              >
+                View Our Menu
+              </a>
+            </div>
+            <a
+              href={`https://wa.me/919141882689?text=Hello! I would like to inquire about your event catering services.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="hero-whatsapp-link"
+              className="inline-flex items-center gap-2 text-white/90 hover:text-white transition-colors text-sm md:text-base"
             >
-              <p className="text-sm md:text-base uppercase tracking-widest mb-4 text-[#D4AF37]">Traditional Celebration Catering</p>
-              <h1 className="text-5xl md:text-7xl font-serif tracking-tight leading-none mb-6">
-                Celebrating Every Occasion<br />with Sweet Tradition
-              </h1>
-              <p className="text-base md:text-lg mb-8 leading-relaxed">
-                From Royal Beeda Counters to Delightful Ice Cream Stations — We Make Your Events Memorable.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-end items-center">
-                <a
-                  href="#contact"
-                  data-testid="hero-book-event-btn"
-                  className="bg-[#E35F26] text-white px-8 py-4 rounded-full font-medium hover:bg-[#c44e1e] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
-                >
-                  Book Your Event
-                </a>
-                <a
-                  href="#menu"
-                  data-testid="hero-explore-menu-btn"
-                  className="border-2 border-white text-white px-8 py-4 rounded-full font-medium hover:bg-white hover:text-[#2D2420] transition-all duration-300"
-                >
-                  Explore Menu
-                </a>
-              </div>
-            </motion.div>
-          </div>
+              <MessageCircle className="w-5 h-5" />
+              <span>WhatsApp: 9141882689</span>
+            </a>
+          </motion.div>
         </div>
       </section>
 
