@@ -88,7 +88,7 @@ function App() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
         <div className="slideshow-container">
           {HERO_IMAGES.map((img, idx) => (
             <img
@@ -102,36 +102,39 @@ function App() {
         
         <div className="absolute inset-0 hero-overlay" />
         
-        <div className="relative z-10 text-center text-white px-6 max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-sm md:text-base uppercase tracking-widest mb-4 text-[#D4AF37]">Traditional Celebration Catering</p>
-            <h1 className="text-5xl md:text-7xl font-serif tracking-tight leading-none mb-6">
-              Celebrating Every Occasion<br />with Sweet Tradition
-            </h1>
-            <p className="text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
-              From Royal Beeda Counters to Delightful Ice Cream Stations — We Make Your Events Memorable.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <a
-                href="#contact"
-                data-testid="hero-book-event-btn"
-                className="bg-[#E35F26] text-white px-8 py-4 rounded-full font-medium hover:bg-[#c44e1e] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
-              >
-                Book Your Event
-              </a>
-              <a
-                href="#menu"
-                data-testid="hero-explore-menu-btn"
-                className="border-2 border-white text-white px-8 py-4 rounded-full font-medium hover:bg-white hover:text-[#2D2420] transition-all duration-300"
-              >
-                Explore Menu
-              </a>
-            </div>
-          </motion.div>
+        <div className="relative z-10 w-full h-full flex items-center">
+          <div className="w-full max-w-7xl mx-auto px-6 md:px-12">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-center md:text-right text-white max-w-2xl md:ml-auto"
+            >
+              <p className="text-sm md:text-base uppercase tracking-widest mb-4 text-[#D4AF37]">Traditional Celebration Catering</p>
+              <h1 className="text-5xl md:text-7xl font-serif tracking-tight leading-none mb-6">
+                Celebrating Every Occasion<br />with Sweet Tradition
+              </h1>
+              <p className="text-base md:text-lg mb-8 leading-relaxed">
+                From Royal Beeda Counters to Delightful Ice Cream Stations — We Make Your Events Memorable.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-end items-center">
+                <a
+                  href="#contact"
+                  data-testid="hero-book-event-btn"
+                  className="bg-[#E35F26] text-white px-8 py-4 rounded-full font-medium hover:bg-[#c44e1e] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
+                >
+                  Book Your Event
+                </a>
+                <a
+                  href="#menu"
+                  data-testid="hero-explore-menu-btn"
+                  className="border-2 border-white text-white px-8 py-4 rounded-full font-medium hover:bg-white hover:text-[#2D2420] transition-all duration-300"
+                >
+                  Explore Menu
+                </a>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -175,7 +178,7 @@ function App() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
             {[
               { icon: Sparkles, title: 'Royal Beeda Counter', desc: 'Traditional varieties crafted with authentic ingredients and heritage recipes.', color: '#2E5C38' },
               { icon: IceCream, title: 'Live Ice Cream Station', desc: 'Premium flavors served fresh with endless customization options.', color: '#E35F26' },
@@ -192,11 +195,11 @@ function App() {
                 variants={fadeInUp}
                 transition={{ delay: idx * 0.1 }}
                 data-testid={`signature-experience-${idx}`}
-                className="bg-white p-8 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-[#D4AF37]/20 hover:border-[#D4AF37]/50 transition-all hover:shadow-lg group"
+                className="bg-white p-6 md:p-8 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-[#D4AF37]/20 hover:border-[#D4AF37]/50 transition-all hover:shadow-lg group"
               >
-                <exp.icon className="w-12 h-12 mb-4" style={{ color: exp.color, strokeWidth: 1.5 }} />
-                <h3 className="text-2xl md:text-3xl font-serif mb-4 text-[#2D2420]">{exp.title}</h3>
-                <p className="text-base text-[#5C5552] leading-relaxed">{exp.desc}</p>
+                <exp.icon className="w-10 h-10 md:w-12 md:h-12 mb-4" style={{ color: exp.color, strokeWidth: 1.5 }} />
+                <h3 className="text-xl md:text-2xl lg:text-3xl font-serif mb-3 md:mb-4 text-[#2D2420]">{exp.title}</h3>
+                <p className="text-sm md:text-base text-[#5C5552] leading-relaxed">{exp.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -254,9 +257,9 @@ function App() {
                 <div
                   key={`${category}-${idx}`}
                   data-testid={`menu-item-${category}-${idx}`}
-                  className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-all text-center border border-[#D4AF37]/10 hover:border-[#D4AF37]/30"
+                  className="bg-white p-4 md:p-6 rounded-2xl shadow-sm hover:shadow-md transition-all text-center border border-[#D4AF37]/10 hover:border-[#D4AF37]/30"
                 >
-                  <p className="text-base font-medium text-[#2D2420]">{item}</p>
+                  <p className="text-sm md:text-base font-medium text-[#2D2420]">{item}</p>
                 </div>
               ))
             ))}
@@ -280,7 +283,7 @@ function App() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -375,7 +378,7 @@ function App() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {[
               { icon: Shield, title: 'Hygienic Preparation', desc: 'Strict quality standards and cleanliness protocols' },
               { icon: Award, title: 'Authentic Taste', desc: 'Traditional recipes passed down generations' },
@@ -390,11 +393,11 @@ function App() {
                 variants={fadeInUp}
                 transition={{ delay: idx * 0.1 }}
                 data-testid={`why-choose-${idx}`}
-                className="text-center p-6"
+                className="text-center p-4 md:p-6"
               >
-                <reason.icon className="w-12 h-12 mx-auto mb-4 text-[#E35F26]" strokeWidth={1.5} />
-                <h3 className="text-xl font-serif mb-3 text-[#2D2420]">{reason.title}</h3>
-                <p className="text-sm text-[#5C5552] leading-relaxed">{reason.desc}</p>
+                <reason.icon className="w-10 h-10 md:w-12 md:h-12 mx-auto mb-3 md:mb-4 text-[#E35F26]" strokeWidth={1.5} />
+                <h3 className="text-lg md:text-xl font-serif mb-2 md:mb-3 text-[#2D2420]">{reason.title}</h3>
+                <p className="text-xs md:text-sm text-[#5C5552] leading-relaxed">{reason.desc}</p>
               </motion.div>
             ))}
           </div>
