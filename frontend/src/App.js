@@ -519,10 +519,14 @@ function App() {
                   {submitStatus === 'sending' ? 'Sending...' : 'Submit Inquiry'}
                 </button>
                 {submitStatus === 'success' && (
-                  <p className="text-green-600 text-center" data-testid="form-success-message">Thank you! We'll contact you soon.</p>
+                  <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center" data-testid="form-success-message">
+                    <p className="text-green-700 font-medium">Thank you! We'll contact you soon.</p>
+                  </div>
                 )}
                 {submitStatus === 'error' && (
-                  <p className="text-red-600 text-center" data-testid="form-error-message">Something went wrong. Please try again.</p>
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center" data-testid="form-error-message">
+                    <p className="text-red-700 font-medium">Something went wrong. Please try again.</p>
+                  </div>
                 )}
               </form>
             </motion.div>
