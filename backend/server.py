@@ -173,13 +173,11 @@ async def seed_menu():
     await db.menu_items.create_index("id", unique=True)
     for item in build_seed_items():
         await db.menu_items.update_one({"id": item["id"]}, {"$setOnInsert": item}, upsert=True)
-    if not await db.migrations.find_one({"name": "default_menu_images"}):
-        for item in build_seed_items():
-            await db.menu_items.update_one(
-                {"id": item["id"], "$or": [{"image": None}, {"image": ""}]},
-                {"$set": {"image": item["image"]}},
-            )
-        await db.migrations.insert_one({"name": "default_menu_images"})
+    for item in build_seed_items():
+        await db.menu_items.update_one(
+            {"id": item["id"], "$or": [{"image": None}, {"image": ""}, {"image": {"$exists": False}}]},
+            {"$set": {"image": item["image"]}},
+        )
 
 
 app.include_router(api_router)

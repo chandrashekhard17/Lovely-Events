@@ -19,8 +19,8 @@ export const MenuCard = ({ item }) => {
     className={`bg-white p-3 md:p-4 rounded-2xl shadow-sm hover:shadow-md transition-all text-center border border-[#D4AF37]/10 hover:border-[#D4AF37]/30 ${item.available ? '' : 'opacity-60'}`}
   >
     <div className="aspect-square rounded-xl bg-[#FAF9F6] border border-[#D4AF37]/10 flex items-center justify-center overflow-hidden mb-3">
-      {item.image && !failed ? (
-        <img src={item.image} alt={item.name} loading="lazy" onError={() => setFailed(true)} className="w-full h-full object-cover" />
+      {!failed ? (
+        <img src={item.image || `/menu/${item.id}.webp`} alt={item.name} loading="lazy" onError={() => setFailed(true)} className="w-full h-full object-cover" />
       ) : (
         <Utensils className="w-8 h-8 text-[#D4AF37]/60" />
       )}
