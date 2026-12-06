@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Utensils } from 'lucide-react';
+import { Utensils, MessageCircle } from 'lucide-react';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+const WHATSAPP_NUMBER = '919141882689';
 
 export const formatPrice = (price) => {
   if (!price) return 'Price on request';
@@ -32,6 +34,16 @@ export const MenuCard = ({ item }) => {
     >
       {item.available ? 'Available' : 'Unavailable'}
     </span>
+    <a
+      data-testid={`menu-item-whatsapp-${item.id}`}
+      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello! I would like to enquire about ${item.name}${item.subcategory ? ` (${item.subcategory})` : ''} for my event.`)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Enquire about ${item.name} on WhatsApp`}
+      className="mt-3 flex items-center justify-center gap-2 w-full rounded-full bg-[#2E5C38] text-white text-xs md:text-sm py-2 hover:bg-[#2E5C38]/90 transition-colors"
+    >
+      <MessageCircle className="w-4 h-4 shrink-0" /> <span className="md:hidden">Enquire</span><span className="hidden md:inline">Enquire on WhatsApp</span>
+    </a>
   </div>
   );
 };
