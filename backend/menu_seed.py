@@ -41,12 +41,13 @@ def build_seed_items():
     def add(category, names, subcategory=None):
         for name in names:
             parts = [category] + ([_slug(subcategory)] if subcategory else []) + [_slug(name)]
+            item_id = "-".join(parts)
             items.append({
-                "id": "-".join(parts),
+                "id": item_id,
                 "name": name,
                 "category": category,
                 "subcategory": subcategory,
-                "image": None,
+                "image": f"/menu/{item_id}.webp",
                 "price": None,
                 "available": True,
             })

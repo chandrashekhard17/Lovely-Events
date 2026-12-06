@@ -9,14 +9,16 @@ export const formatPrice = (price) => {
   return /^[\d.,]+$/.test(price) ? `₹${price}` : price;
 };
 
-export const MenuCard = ({ item }) => (
+export const MenuCard = ({ item }) => {
+  const [failed, setFailed] = useState(false);
+  return (
   <div
     data-testid={`menu-item-${item.id}`}
     className={`bg-white p-3 md:p-4 rounded-2xl shadow-sm hover:shadow-md transition-all text-center border border-[#D4AF37]/10 hover:border-[#D4AF37]/30 ${item.available ? '' : 'opacity-60'}`}
   >
     <div className="aspect-square rounded-xl bg-[#FAF9F6] border border-[#D4AF37]/10 flex items-center justify-center overflow-hidden mb-3">
-      {item.image ? (
-        <img src={item.image} alt={item.name} loading="lazy" className="w-full h-full object-cover" />
+      {item.image && !failed ? (
+        <img src={item.image} alt={item.name} loading="lazy" onError={() => setFailed(true)} className="w-full h-full object-cover" />
       ) : (
         <Utensils className="w-8 h-8 text-[#D4AF37]/60" />
       )}
@@ -31,7 +33,8 @@ export const MenuCard = ({ item }) => (
       {item.available ? 'Available' : 'Unavailable'}
     </span>
   </div>
-);
+  );
+};
 
 const chipClass = (active) =>
   `px-6 py-3 rounded-full font-medium transition-all ${
