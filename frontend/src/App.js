@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Instagram, Facebook, MessageCircle, Sparkles, IceCream, Cake, Candy, Users, Award, Clock, Shield, Star } from 'lucide-react';
 import axios from 'axios';
 import './App.css';
+import { MenuBrowser } from './MenuBrowser';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -25,7 +26,6 @@ const UPLOADED_ASSETS = {
 };
 
 function App() {
-  const [activeMenu, setActiveMenu] = useState('all');
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -34,27 +34,6 @@ function App() {
     message: ''
   });
   const [submitStatus, setSubmitStatus] = useState('');
-
-  const menuCategories = {
-    beeda: [
-      'Sada Beeda', 'Sweet Beeda', 'Banaras Beeda', 'Calcutta Beeda',
-      'Magai Beeda', 'Jodi Magai Beeda', 'Chocolate Beeda', 'Karjoora Beeda', 'Pan Shot'
-    ],
-    icecream: [
-      'Vanilla', 'Strawberry', 'Butterscotch', 'Orange', 'Pineapple',
-      'Custard Apple', 'Jackfruit', 'Mango', 'Chikoo', 'Chocolate',
-      'Guava', 'Black Currant', 'Kiwi', 'Karjura', 'Pista',
-      'Tutti Frutti', 'Anjoora', 'Badam', 'Dry Fruits', '2 in 1'
-    ],
-    kids: [
-      'Popcorn', 'Cotton Candy', 'Ice Gola', 'Chocolate Fountain', 'Sweet Corn Masala'
-    ],
-    traditional: [
-      'Khova', 'Khalakand', 'Paneer', 'Mushroom', 'Green Peas',
-      'Sweet Corn', 'Baby Corn', 'Milk Cream', 'Cooking Butter',
-      'Ghee', 'Milk Maid', 'French Fries'
-    ]
-  };
 
   const fadeInUp = {
     hidden: { opacity: 0, y: 60 },
@@ -230,48 +209,7 @@ function App() {
             </h2>
           </motion.div>
 
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            {[
-              { id: 'all', label: 'All Items' },
-              { id: 'beeda', label: 'Beeda Varieties' },
-              { id: 'icecream', label: 'Ice Cream' },
-              { id: 'kids', label: 'Kids Special' },
-              { id: 'traditional', label: 'Traditional Items' }
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                data-testid={`menu-category-${cat.id}`}
-                onClick={() => setActiveMenu(cat.id)}
-                className={`px-6 py-3 rounded-full font-medium transition-all ${
-                  activeMenu === cat.id
-                    ? 'bg-[#E35F26] text-white shadow-md'
-                    : 'bg-white text-[#2D2420] hover:bg-[#E35F26]/10 border border-[#D4AF37]/30'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4"
-          >
-            {Object.entries(menuCategories).map(([category, items]) => (
-              (activeMenu === 'all' || activeMenu === category) && items.map((item, idx) => (
-                <div
-                  key={`${category}-${idx}`}
-                  data-testid={`menu-item-${category}-${idx}`}
-                  className="bg-white p-4 md:p-6 rounded-2xl shadow-sm hover:shadow-md transition-all text-center border border-[#D4AF37]/10 hover:border-[#D4AF37]/30"
-                >
-                  <p className="text-sm md:text-base font-medium text-[#2D2420]">{item}</p>
-                </div>
-              ))
-            ))}
-          </motion.div>
+          <MenuBrowser />
         </div>
       </section>
 

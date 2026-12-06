@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, Header, HTTPException, Depends
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,7 +6,9 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
+import secrets
+from menu_seed import CATEGORIES, build_seed_items, _slug as slugify
 import uuid
 from datetime import datetime, timezone
 
@@ -98,6 +100,79 @@ async def get_inquiries():
             inquiry['created_at'] = datetime.fromisoformat(inquiry['created_at'])
     
     return inquiries
+
+
+class MenuItemUpdate(BaseModel):
+    name: Optional[str] = None
+    subcategory: Optional[str] = None
+    image: Optional[str] = None
+    price: Optional[str] = None
+    available: Optional[bool] = None
+
+
+class MenuItemCreate(BaseModel):
+    name: str
+    category: str
+    subcategory: Optional[str] = None
+    image: Optional[str] = None
+    price: Optional[str] = None
+    available: bool = True
+
+
+def require_admin(x_admin_key: Optional[str] = Header(default=None)):
+    if not x_admin_key or not secrets.compare_digest(x_admin_key, os.environ['ADMIN_KEY']):
+        raise HTTPException(status_code=401, detail="Invalid admin key")
+
+
+@api_router.get("/menu")
+async def get_menu():
+    items = await db.menu_items.find({}, {"_id": 0}).sort("sort", 1).to_list(2000)
+    return {"categories": [{"id": c, "label": l} for c, l in CATEGORIES], "items": items}
+
+
+@api_router.get("/admin/verify", dependencies=[Depends(require_admin)])
+async def verify_admin():
+    return {"ok": True}
+
+
+@api_router.put("/menu/{item_id}", dependencies=[Depends(require_admin)])
+async def update_menu_item(item_id: str, update: MenuItemUpdate):
+    changes = update.model_dump(exclude_unset=True)
+    if "price" in changes and changes["price"] is not None:
+        changes["price"] = changes["price"].strip() or None
+    if "image" in changes and changes["image"] is not None:
+        changes["image"] = changes["image"].strip() or None
+    if not changes:
+        raise HTTPException(status_code=400, detail="No changes provided")
+    result = await db.menu_items.find_one_and_update(
+        {"id": item_id}, {"$set": changes}, projection={"_id": 0}, return_document=True
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Menu item not found")
+    return result
+
+
+@api_router.post("/menu", dependencies=[Depends(require_admin)])
+async def create_menu_item(item: MenuItemCreate):
+    if item.category not in {c for c, _ in CATEGORIES}:
+        raise HTTPException(status_code=400, detail="Unknown category")
+    parts = [item.category] + ([slugify(item.subcategory)] if item.subcategory else []) + [slugify(item.name)]
+    item_id = "-".join(parts)
+    if await db.menu_items.find_one({"id": item_id}):
+        raise HTTPException(status_code=409, detail="Item already exists")
+    last = await db.menu_items.find_one({}, {"sort": 1}, sort=[("sort", -1)])
+    doc = item.model_dump()
+    doc.update({"id": item_id, "sort": (last["sort"] + 1) if last else 0})
+    await db.menu_items.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@app.on_event("startup")
+async def seed_menu():
+    await db.menu_items.create_index("id", unique=True)
+    for item in build_seed_items():
+        await db.menu_items.update_one({"id": item["id"]}, {"$setOnInsert": item}, upsert=True)
 
 
 app.include_router(api_router)
