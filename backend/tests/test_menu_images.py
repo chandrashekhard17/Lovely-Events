@@ -1,4 +1,5 @@
 # Menu image tests: every item has a distinct, servable webp; startup re-seed of empty images; custom image/price preserved
+import os
 import hashlib
 import subprocess
 import time
@@ -8,10 +9,11 @@ import pytest
 import requests
 from dotenv import dotenv_values
 
-FE_ENV = dotenv_values(Path("/app/frontend/.env"))
-BE_ENV = dotenv_values(Path("/app/backend/.env"))
-BASE_URL = FE_ENV["REACT_APP_BACKEND_URL"].rstrip("/")
-H = {"X-Admin-Key": BE_ENV["ADMIN_KEY"]}
+ROOT = Path(__file__).resolve().parents[2]
+FE_ENV = dotenv_values(ROOT / "frontend" / ".env")
+BE_ENV = dotenv_values(ROOT / "backend" / ".env")
+BASE_URL = (os.environ.get("REACT_APP_BACKEND_URL") or FE_ENV.get("REACT_APP_BACKEND_URL") or "http://localhost:8000").rstrip("/")
+H = {"X-Admin-Key": os.environ.get("ADMIN_KEY") or BE_ENV.get("ADMIN_KEY", "")}
 
 
 def get_items():

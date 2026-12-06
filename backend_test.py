@@ -1,11 +1,12 @@
+import os
 import requests
 import sys
 from datetime import datetime
 import json
 
 class DarshanEventsAPITester:
-    def __init__(self, base_url="https://lovely-events-co.preview.emergentagent.com"):
-        self.base_url = base_url
+    def __init__(self, base_url=None):
+        self.base_url = (base_url or os.environ.get("REACT_APP_BACKEND_URL") or "http://localhost:8000").rstrip("/")
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
         self.tests_passed = 0

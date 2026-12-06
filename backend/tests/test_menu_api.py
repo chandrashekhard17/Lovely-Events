@@ -5,10 +5,11 @@ import requests
 from pathlib import Path
 from dotenv import dotenv_values
 
-FE_ENV = dotenv_values(Path("/app/frontend/.env"))
-BE_ENV = dotenv_values(Path("/app/backend/.env"))
-BASE_URL = (os.environ.get("REACT_APP_BACKEND_URL") or FE_ENV["REACT_APP_BACKEND_URL"]).rstrip("/")
-ADMIN_KEY = BE_ENV["ADMIN_KEY"]
+ROOT = Path(__file__).resolve().parents[2]
+FE_ENV = dotenv_values(ROOT / "frontend" / ".env")
+BE_ENV = dotenv_values(ROOT / "backend" / ".env")
+BASE_URL = (os.environ.get("REACT_APP_BACKEND_URL") or FE_ENV.get("REACT_APP_BACKEND_URL") or "http://localhost:8000").rstrip("/")
+ADMIN_KEY = os.environ.get("ADMIN_KEY") or BE_ENV.get("ADMIN_KEY", "")
 H = {"X-Admin-Key": ADMIN_KEY}
 
 EXPECTED = {"beeda": 9, "icecream": 27, "kids": 5, "traditional": 12, "drinks": 27, "fruits": 9, "specialfruits": 11}

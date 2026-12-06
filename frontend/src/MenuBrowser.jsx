@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Utensils, MessageCircle } from 'lucide-react';
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+import { API_URL } from './lib/api';
+
+const API = API_URL;
 
 const WHATSAPP_NUMBER = '919141882689';
 

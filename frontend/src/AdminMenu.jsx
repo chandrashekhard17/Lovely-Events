@@ -3,7 +3,9 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { Toaster } from './components/ui/sonner';
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+import { API_URL } from './lib/api';
+
+const API = API_URL;
 const KEY_STORE = 'menu_admin_key';
 
 const Row = ({ item, headers, onSaved }) => {
@@ -52,19 +54,30 @@ export default function AdminMenu() {
     setCategories(data.categories);
   }, []);
 
+  const verifyKey = useCallback(async (candidateKey) => {
+    await axios.get(`${API}/admin/verify`, { headers: { 'X-Admin-Key': candidateKey } });
+    localStorage.setItem(KEY_STORE, candidateKey);
+    setAuthed(true);
+    load();
+  }, [load]);
+
   const login = async (e) => {
     e?.preventDefault();
     try {
-      await axios.get(`${API}/admin/verify`, { headers });
-      localStorage.setItem(KEY_STORE, key);
-      setAuthed(true);
-      load();
+      await verifyKey(key);
     } catch {
       toast.error('Invalid admin key');
     }
   };
 
-  useEffect(() => { if (key) login(); /* eslint-disable-next-line */ }, []);
+  useEffect(() => {
+    const saved = localStorage.getItem(KEY_STORE);
+    if (saved) {
+      verifyKey(saved).catch(() => {
+        localStorage.removeItem(KEY_STORE);
+      });
+    }
+  }, [verifyKey]);
 
   const addItem = async (e) => {
     e.preventDefault();

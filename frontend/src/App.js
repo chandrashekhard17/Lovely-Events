@@ -5,8 +5,9 @@ import axios from 'axios';
 import './App.css';
 import { MenuBrowser } from './MenuBrowser';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import { API_URL } from './lib/api';
+
+const API = API_URL;
 
 const PHONE_NUMBERS = [
   { number: '9141882689', display: '+91 91418 82689' },
@@ -20,9 +21,9 @@ const HERO_IMAGES = [
 ];
 
 const UPLOADED_ASSETS = {
-  beedaImage: 'https://customer-assets.emergentagent.com/job_2612c337-32e4-46ef-a78b-f615136bb17c/artifacts/2n2dendb_WhatsApp%20Image%202026-02-28%20at%206.28.31%20PM%20-%20Copy.jpeg',
-  video1: 'https://customer-assets.emergentagent.com/job_2612c337-32e4-46ef-a78b-f615136bb17c/artifacts/v7dek4tp_WhatsApp%20Video%202026-02-28%20at%206.23.45%20PM.mp4',
-  video2: 'https://customer-assets.emergentagent.com/job_2612c337-32e4-46ef-a78b-f615136bb17c/artifacts/z9l6wdcd_WhatsApp%20Video%202026-02-28%20at%206.24.27%20PM.mp4'
+  beedaImage: '/media/beeda-showcase.jpeg',
+  video1: '/media/event-showcase-1.mp4',
+  video2: '/media/event-showcase-2.mp4'
 };
 
 function App() {
