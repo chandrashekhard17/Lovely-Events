@@ -1,0 +1,19 @@
+{
+  "summary": "Checked that menu card images are fixed. Backend (3/3 pytest): GET /api/menu returns exactly 100 items. Each item's image is /menu/<id>.webp. All 100 URLs return 200 image/webp with a valid RIFF/WEBP header, and all 100 files are byte-distinct (100 unique md5 hashes). Startup reseed test passed: setting image to '' on beeda-sada-beeda, then restarting the backend, gave back /menu/beeda-sada-beeda.webp. On kids-popcorn, a custom image (https://example.com/x.jpg) and price 123 both survived the restart. These edits were then reverted to /menu/kids-popcorn.webp with price null, and the final state was confirmed (100 items, all /menu/ images, no prices set). Frontend (Playwright, 22/22 checks): at 1400px desktop and 390px mobile, I opened All, the 7 category tabs and the Ice Cream Scoop & Slice and Cup chips. Counts matched every time (100/9/27/20/7/5/12/27/9/11). In every view, every card had a fully loaded <img> (complete, naturalWidth 512) with a unique src matching its id, and no lucide-utensils placeholder. The grid still showed all 100 images after a reload. Fallback test: I intercepted /api/menu so beeda items had image '' and kids items had image null. All 14 cards still loaded /menu/<id>.webp. The screenshots show relevant, distinct food photos (paan, cotton candy, ice-cream cups, etc.). The user's report is most likely the deployed site not being republished yet; the preview is correct.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_menu_images.py", "/app/test_reports/pytest/pytest_images.xml"],
+  "action_items": ["Republish/redeploy production so the new /menu/*.webp assets and the startup image reseed reach the live site (most likely cause of the user's report)"],
+  "critical_code_review_comments": [
+    "Items created by an admin through POST /api/menu with no image get image=null. The frontend then tries /menu/<new-id>.webp, which does not exist, so the card falls back to the fork-and-spoon placeholder. This is expected, but admins should be told to set an image URL for new items.",
+    "seed_menu runs two loops of 100 separate update_one calls each on startup. Fine at this size; it could be a bulk_write.",
+    "Existing test_menu_api.py::TestMenuCreate creates drinks-test-zz-drink and never deletes it. No such item exists now, so it was cleaned up at some point, but the test should remove what it creates."
+  ],
+  "updated_files": ["/app/backend/tests/test_menu_images.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "ADMIN_KEY from /app/backend/.env (X-Admin-Key header)",
+  "seed_data_creation": "None. Temporary edits to beeda-sada-beeda and kids-popcorn were reverted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The menu grid has a wrapper div inside [data-testid=menu-grid], so select cards as descendants: [data-testid^=menu-item-] excluding the -name-/-price-/-status-/-whatsapp- testids. test_menu_images.py restarts the backend through supervisorctl."
+}
